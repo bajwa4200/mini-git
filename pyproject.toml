@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minigit"
+version = "0.1.0"
+description = "A minimal Git-like version control tool (stdlib only)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "MiniGit Contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+minigit = "minigit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["minigit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
